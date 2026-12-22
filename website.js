@@ -1,3 +1,4 @@
+
 // Get HTML elements
 
 const studentForm = document.getElementById("studentForm");
@@ -17,7 +18,7 @@ const totalStudents = document.getElementById("totalStudents");
 const totalBranches = document.getElementById("totalBranches");
 
 
-// Get students from localStorage
+// Get students from Local Storage
 
 let students = JSON.parse(localStorage.getItem("students")) || [];
 
@@ -33,12 +34,10 @@ studentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-
     const name = studentName.value.trim();
     const roll = studentRoll.value.trim();
     const email = studentEmail.value.trim();
     const branch = studentBranch.value;
-
 
     // Check duplicate roll number
 
@@ -48,52 +47,40 @@ studentForm.addEventListener("submit", function(event) {
 
     });
 
-
     if (duplicate) {
 
         alert("A student with this roll number already exists!");
-
         return;
 
     }
-
 
     // Create new student object
 
     const newStudent = {
 
         id: Date.now(),
-
         name: name,
-
         roll: roll,
-
         email: email,
-
         branch: branch
 
     };
-
 
     // Add student to array
 
     students.push(newStudent);
 
-
     // Save students
 
     saveStudents();
-
 
     // Display updated records
 
     displayStudents();
 
-
     // Reset form
 
     studentForm.reset();
-
 
     alert("Student enrolled successfully!");
 
@@ -108,30 +95,26 @@ function displayStudents() {
 
     const selectedBranch = branchFilter.value;
 
-
     // Filter students
 
     const filteredStudents = students.filter(function(student) {
 
-        const matchesName = student.name
-            .toLowerCase()
-            .includes(searchValue);
-
+        const matchesSearch =
+            student.name.toLowerCase().includes(searchValue) ||
+            student.roll.toLowerCase().includes(searchValue) ||
+            student.branch.toLowerCase().includes(searchValue);
 
         const matchesBranch =
             selectedBranch === "All" ||
             student.branch === selectedBranch;
 
-
-        return matchesName && matchesBranch;
+        return matchesSearch && matchesBranch;
 
     });
-
 
     // Clear table
 
     studentTableBody.innerHTML = "";
-
 
     // Show no record message
 
@@ -143,52 +126,53 @@ function displayStudents() {
 
         noRecord.style.display = "none";
 
-
         // Add students to table
 
         filteredStudents.forEach(function(student, index) {
 
             const row = document.createElement("tr");
 
+            // Create table cells safely
 
-            row.innerHTML = `
+            const values = [
+                index + 1,
+                student.name,
+                student.roll,
+                student.email,
+                student.branch
+            ];
 
-                <td>${index + 1}</td>
+            values.forEach(function(value) {
 
-                <td>
-                    <strong>${student.name}</strong>
-                </td>
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
 
-                <td>${student.roll}</td>
+            });
 
-                <td>${student.email}</td>
+            // Delete button
 
-                <td>
-                    <span class="branch-badge">
-                        ${student.branch}
-                    </span>
-                </td>
+            const actionCell = document.createElement("td");
 
-                <td>
+            const deleteButton = document.createElement("button");
 
-                    <button 
-                        class="delete-btn"
-                        onclick="deleteStudent(${student.id})"
-                    >
-                        🗑️ Delete
-                    </button>
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
 
-                </td>
+            deleteButton.addEventListener("click", function() {
 
-            `;
+                deleteStudent(student.id);
 
+            });
+
+            actionCell.appendChild(deleteButton);
+            row.appendChild(actionCell);
 
             studentTableBody.appendChild(row);
 
         });
 
     }
-
 
     // Update dashboard
 
@@ -205,15 +189,9 @@ function deleteStudent(id) {
         "Are you sure you want to delete this student?"
     );
 
-
     if (!confirmDelete) {
-
         return;
-
     }
-
-
-    // Remove student
 
     students = students.filter(function(student) {
 
@@ -221,13 +199,7 @@ function deleteStudent(id) {
 
     });
 
-
-    // Save updated list
-
     saveStudents();
-
-
-    // Refresh table
 
     displayStudents();
 
@@ -272,7 +244,6 @@ function updateDashboard() {
 
     totalStudents.textContent = students.length;
 
-
     // Find unique branches
 
     const branches = new Set(
@@ -282,7 +253,6 @@ function updateDashboard() {
 
         })
     );
-
 
     totalBranches.textContent = branches.size;
 
