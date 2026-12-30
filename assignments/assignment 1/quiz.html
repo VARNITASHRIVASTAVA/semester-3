@@ -1,0 +1,103 @@
+<html >
+<head>
+        <title>Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+    <div class="container">
+<div id="startScreen">
+
+            <h1>Quiz</h1>
+
+            <p>Enter your name </p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name"
+            >
+             <p>Enter your Roll number</p>
+
+            <input
+                type="text"
+                id="roll"
+                placeholder="Enter your Roll Number"
+            >
+             <p>Enter your class </p>
+
+            <input
+                type="text"
+                id="class"
+                placeholder="Enter your class"
+            >
+
+            <button onclick="startQuiz()">
+                Start Quiz
+            </button>
+
+        </div>
+        <div id="quizScreen" class="hidden">
+
+            <div class="quiz-header">
+
+                <span id="questionNumber">
+                    Question 1 of 5
+                </span>
+
+                <span id="timer">
+                    Time: 30
+                </span>
+
+            </div>
+            <h2 id="question">
+                Question
+            </h2>
+            <div id="options"></div>
+            <div class="buttons">
+
+                <button
+                    id="previousBtn"
+                    onclick="previousQuestion()"
+                >
+                    Previous
+                </button>
+
+                <button
+                    id="nextBtn"
+                    onclick="nextQuestion()"
+                >
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+        <div id="result" class="hidden">
+
+            <h1>Quiz Completed!</h1>
+
+            <h2 id="resultName"></h2>
+
+            <p>Your Score</p>
+
+            <div id="score">
+                0 / 5
+            </div>
+
+            <p id="resultMessage"></p>
+
+            <button onclick="restartQuiz()">
+                Restart Quiz
+            </button>
+
+        </div>
+
+    </div>
+    <script src="quiz.js"></script>
+
+</body>
+
+</html>
+
